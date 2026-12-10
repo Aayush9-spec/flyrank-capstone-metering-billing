@@ -1,0 +1,68 @@
+project:
+  name: "LLM Usage Metering & Billing Service"
+  version: "1.0.0"
+  description: "Multi-tenant usage metering, quota enforcement, token cost calculation, and payment webhook processing."
+
+runtime:
+  language: "python"
+  framework: "fastapi"
+  database: "postgresql"
+  start: "uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+setup:
+  install: "pip install -r requirements.txt"
+  database: "docker compose up -d db"
+  migrate: "alembic upgrade head"
+  seed: "python -m app.core.seed"
+
+test:
+  command: "python -m pytest -q tests/"
+  database: "metering_billing_test"
+
+base_url: "http://localhost:8000"
+
+endpoints:
+  health:
+    method: "GET"
+    path: "/health"
+  tenant_registration:
+    method: "POST"
+    path: "/api/v1/tenants"
+  plans:
+    method: "GET"
+    path: "/api/v1/plans"
+  usage:
+    method: "POST"
+    path: "/api/v1/usage"
+    authentication: "X-API-Key"
+    idempotency_field: "idempotency_key"
+  usage_summary:
+    method: "GET"
+    path: "/api/v1/usage/summary"
+    authentication: "X-API-Key"
+  quota:
+    method: "GET"
+    path: "/api/v1/quota"
+    authentication: "X-API-Key"
+  subscription:
+    method: "GET"
+    path: "/api/v1/subscription"
+    authentication: "X-API-Key"
+  checkout:
+    method: "POST"
+    path: "/api/v1/checkout"
+    authentication: "X-API-Key"
+  razorpay_webhook:
+    method: "POST"
+    path: "/api/v1/webhooks/razorpay"
+    authentication: "HMAC-SHA256 webhook signature"
+
+plans:
+  free:
+    monthly_api_calls: 1000
+    monthly_ai_tokens: 100000
+    price_paise: 0
+  pro:
+    monthly_api_calls: 100000
+    monthly_ai_tokens: 10000000
+    price_paise: 49900
