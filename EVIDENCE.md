@@ -58,7 +58,7 @@ A mixed usage example was calculated as 3 paise (₹0.03).
 
 Cached input tokens are treated as a subset of input tokens, and reasoning tokens are charged at the output-token rate.
 
-## 7. Payment Webhook Verification
+## 7. Automated Payment Webhook Verification
 
 Automated tests verify:
 
@@ -68,11 +68,39 @@ Automated tests verify:
 - An unknown checkout order cannot activate a subscription.
 - A previously paid order cannot grant the subscription again.
 
-These are local signed-payload tests, not a live Razorpay payment test.
+All automated webhook tests passed successfully.
 
-## 8. Known Verification Limitations
+## 8. Razorpay Test Mode — Manual Payment Verification
 
-- Live Razorpay checkout has not been tested because valid Razorpay test credentials have not been configured.
+A manual Razorpay Test Mode checkout was completed successfully.
+
+Verified results:
+
+- Checkout order created successfully for the Pro plan.
+- Test payment of ₹499 completed through Razorpay Checkout.
+- Razorpay delivered the `order.paid` webhook to the local backend.
+- Webhook endpoint returned HTTP 200 OK.
+- Payment event was recorded and processed successfully.
+- Checkout order status changed from `created` to `paid`.
+- Subscription plan changed to `Pro`.
+- Subscription status became `active`.
+- Pro entitlement was activated for 30 days.
+
+Database verification confirmed:
+
+- Payment event type: `order.paid`
+- Checkout order status: `paid`
+- Subscription plan: `Pro`
+- Subscription status: `active`
+- Activation: 11 December 2026
+- Expiration: 10 January 2027
+
+This verifies the Razorpay Test Mode checkout, webhook signature verification, payment event processing, and subscription activation flow.
+
+**Note:** This was a simulated Test Mode transaction, not a real production payment.
+
+## 9. Known Verification Limitations
+
 - No production payment has been processed.
 - No public production deployment has been completed.
 - Automatic recurring subscription renewal is not implemented.

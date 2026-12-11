@@ -17,7 +17,7 @@ AI assistance was used for architecture discussions, implementation suggestions,
 4. Added tenant registration, API-key hashing, and authentication.
 5. Implemented usage recording, idempotency, and quota enforcement.
 6. Implemented token cost calculation using integer paise.
-7. Added Razorpay order creation and signed webhook processing.
+7. Implemented Razorpay order creation, webhook signature verification, payment event deduplication, and subscription activation. Completed a manual Razorpay Test Mode checkout and verified successful `order.paid` webhook processing and 30-day Pro activation.
 8. Added automated tests for pricing, usage, quotas, and webhook handling.
 9. Prepared project documentation and evaluator configuration.
 
@@ -59,7 +59,7 @@ AI assistance was used for architecture discussions, implementation suggestions,
 
 ## Current Limitations
 
-- Live Razorpay checkout has not been verified with actual test credentials.
+- Only Razorpay Test Mode checkout has been verified; no production payment has been processed.
 - Recurring subscription renewal is not implemented.
 - LLM provider integration is not included; token usage is submitted to the metering API.
 - Production deployment and production security review remain future work.
@@ -72,4 +72,7 @@ AI assistance was used for architecture discussions, implementation suggestions,
 - API health endpoint: HTTP 200.
 - API documentation endpoint: HTTP 200.
 - Automated tests: 15 passed, 0 failed.
+- Razorpay Test Mode checkout: completed successfully.
+- Razorpay `order.paid` webhook: HTTP 200, processed successfully.
+- Pro subscription: active for 30 days, verified in PostgreSQL.
 - Git secret exclusions: verified.
